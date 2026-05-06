@@ -1,0 +1,70 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        http-only: true  # 设置为 HttpOnly 以防止客户端访问
+        secure: false  # 如果使用 HTTPS，可以设置为 true
+        max-age: 0  # 设置最大存活时间为 0，立即过期
+  session:
+    store-type: none  # 禁用会话存储
+    timeout: 0  # 禁用会话超时，防止生成 JSESSIONID
+
+spring:
+  datasource:
+    username: root
+    password: root
+    url: jdbc:mysql://localhost:3306/project?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      connection-timeout: 30000
+
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+  redis:
+  host: localhost
+  port: 6379
+  timeout: 300ms
+  lettuce:
+    pool:
+      max-active: 10
+      max-idle: 5
+      min-idle: 2
+      max-wait: 10000
+
+  data:
+    elasticsearch:
+      repositories:
+        enabled: true
+
+logging:
+  level:
+    root: info
+    org.springframework.data.redis: info
+    org.elasticsearch.client: debug
+    co.elastic.clients: debug
+    com.example.poject_a.service: info
+
+baidu:
+  api-key: FdkqPn9cEAtC9YURY2DhKAvq
+  secret-key: R2aRaMIEbmUbsRbRfrY3svRNNsWOMgXU
+  token-url: https://aip.baidubce.com/oauth/2.0/token
+  summary-url: https://aip.baidubce.com/rpc/2.0/nlp/v1/news_summary
+
+  # 新增热度排行榜配置
+heat:
+  weights:
+    like: 2.0    # 点赞权重
+    collect: 3.0 # 收藏权重
+    comment: 2.0 # 评论权重
+  rank:
+    update-cron: "0 0/10 * * * ?" # 每小时整点更新
+#    update-cron: "*/10 * * * * *"
+    top-n: 100 # 默认存储前 100 名
+
